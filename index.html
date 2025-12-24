@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎉 Birthday Surprise</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',system-ui}
+body{
+  min-height:100vh;
+  background:radial-gradient(circle at top,#1a002b,#000);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  color:#fff;
+}
+
+/* ===== PREMIUM CARD ===== */
+.card{
+  position:relative;
+  width:92%;
+  max-width:420px;
+  padding:28px;
+  border-radius:28px;
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(16px);
+  box-shadow:0 0 50px rgba(255,0,200,.4);
+  text-align:center;
+  animation:enter 1s ease;
+}
+@keyframes enter{
+  from{transform:scale(.7) translateY(60px);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+/* ANIMATED GLOW BORDER */
+.card::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:30px;
+  background:linear-gradient(45deg,#ff00cc,#3333ff,#00ffee,#ff00cc);
+  z-index:-1;
+  animation:border 6s linear infinite;
+}
+@keyframes border{
+  to{filter:hue-rotate(360deg)}
+}
+
+/* ===== TEXT ===== */
+h1{
+  font-size:30px;
+  margin-bottom:10px;
+  background:linear-gradient(90deg,#fff,#ff0,#fff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:shine 2.5s infinite linear;
+}
+@keyframes shine{
+  from{background-position:0%}
+  to{background-position:200%}
+}
+
+.name{
+  font-size:26px;
+  font-weight:900;
+  margin:10px 0;
+  color:#ffe066;
+  text-shadow:0 0 15px #ff0;
+}
+
+.msg{
+  font-size:15px;
+  line-height:1.7;
+  opacity:.9;
+}
+
+/* ===== GIFT ===== */
+.gift{
+  font-size:90px;
+  margin:20px 0;
+  cursor:pointer;
+  animation:float 1.4s infinite;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-14px)}
+}
+
+.hidden{display:none}
+
+/* ===== CAKE ===== */
+.cake{
+  font-size:90px;
+  margin:20px 0;
+  animation:bounce 1.2s infinite;
+}
+@keyframes bounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-16px)}
+}
+
+/* ===== BUTTON ===== */
+.btn{
+  margin-top:12px;
+  padding:12px 28px;
+  border:none;
+  border-radius:40px;
+  background:linear-gradient(135deg,#ffeb3b,#ff9800);
+  color:#000;
+  font-weight:900;
+  cursor:pointer;
+  box-shadow:0 10px 25px rgba(255,200,0,.5);
+}
+.btn:active{transform:scale(.95)}
+
+/* ===== FIREWORK ===== */
+.fire{
+  position:absolute;
+  width:6px;height:6px;
+  border-radius:50%;
+  animation:boom 1s linear forwards;
+}
+@keyframes boom{
+  to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>✨ Happy Birthday ✨</h1>
+  <div class="name" id="name">Friend</div>
+  <div class="msg">Tap the gift to reveal your surprise 🎁</div>
+
+  <div class="gift" id="gift">🎁</div>
+  <div class="cake hidden" id="cake">🎂</div>
+
+  <button class="btn" onclick="playMusic()">▶ Play Music</button>
+</div>
+
+<audio id="music">
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<script>
+/* ===== SHAREABLE NAME (Firebase Link Ready) ===== */
+const params=new URLSearchParams(window.location.search);
+document.getElementById("name").innerText=params.get("name")||"Friend";
+
+/* ===== MUSIC ===== */
+function playMusic(){
+  document.getElementById("music").play();
+}
+
+/* ===== GIFT OPEN ===== */
+const gift=document.getElementById("gift");
+const cake=document.getElementById("cake");
+
+gift.onclick=()=>{
+  gift.classList.add("hidden");
+  cake.classList.remove("hidden");
+  playMusic();
+  fire(window.innerWidth/2,window.innerHeight/2);
+}
+
+/* ===== FIREWORK EFFECT ===== */
+function fire(x,y){
+  for(let i=0;i<40;i++){
+    let f=document.createElement("div");
+    f.className="fire";
+    f.style.left=x+"px";
+    f.style.top=y+"px";
+    f.style.background=`hsl(${Math.random()*360},100%,60%)`;
+    f.style.setProperty("--x",(Math.random()*240-120)+"px");
+    f.style.setProperty("--y",(Math.random()*240-120)+"px");
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1000);
+  }
+}
+document.addEventListener("click",e=>fire(e.clientX,e.clientY));
+</script>
+
+</body>
+</html>
